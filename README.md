@@ -3,7 +3,7 @@
 * **Empresa Consultora:** Soluciones de Automatización Clínica (SAC)
 * **Cliente:** Clínica de Especialidades (4 médicos y 2 sucursales)
 * **Consultor responsable:** Jesus Alejandro Rodriguez Ramirez (`jesusrdz2911`)
-* **Video de demostración (3 min):**
+* **Video de demostración (3 min):** https://youtu.be/UxCV0ZZIUVk 
 
 ## Procesos Automatizados
 
