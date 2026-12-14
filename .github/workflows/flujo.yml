@@ -1,0 +1,38 @@
+name: Flujo clinica (3 procesos)
+
+# Corre en la nube de GitHub sin ninguna computadora encendida.
+# Cada 15 min arranca un ciclo que revisa el correo y ejecuta los 3 procesos cada 60 s durante ~14 min,
+# de modo que un retraso del cron de GitHub no deja huecos de cobertura.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: flujo-clinica
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ciclo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: flujo/requirements.txt
+      - run: pip install -r flujo/requirements.txt
+      - name: Ejecutar ciclos
+        working-directory: flujo
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
+          DIRECTORA_EMAIL: ${{ secrets.DIRECTORA_EMAIL }}
+          RECEPCION_EMAIL: ${{ secrets.RECEPCION_EMAIL }}
+        run: python -m clinica.runner --duracion-min 14 --intervalo-seg 60
