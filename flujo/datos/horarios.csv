@@ -1,0 +1,12 @@
+medico_id,dia_semana,sucursal,hora_inicio,hora_fin
+1,0,Centro,09:00,14:00
+1,2,Norte,09:00,14:00
+1,4,Centro,09:00,14:00
+2,1,Norte,10:00,16:00
+2,3,Centro,10:00,16:00
+3,0,Norte,08:00,13:00
+3,2,Centro,08:00,13:00
+3,4,Norte,08:00,13:00
+4,1,Centro,12:00,18:00
+4,3,Norte,12:00,18:00
+4,5,Centro,09:00,13:00

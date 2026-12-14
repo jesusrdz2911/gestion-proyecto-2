@@ -1,0 +1,13 @@
+{
+  "fecha_consulta": "2026-12-13",
+  "tipo_cambio_usd_mxn": 19.9222,
+  "fuente_tipo_cambio": "Banxico FIX 11/12/2026 https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html?fecha=09-12-2026",
+  "servicios_elegidos": [
+    {"servicio": "GitHub Actions (repositorio público, runners estándar)", "usd_mes": 0, "mxn_mes": 0.00},
+    {"servicio": "Supabase Free (PostgreSQL 500 MB)", "usd_mes": 0, "mxn_mes": 0.00},
+    {"servicio": "Gmail IMAP/SMTP (cuenta dedicada, límite 500 correos/día)", "usd_mes": 0, "mxn_mes": 0.00}
+  ],
+  "escenario_contingencia_extra": [
+    {"servicio": "Supabase Pro (si se supera el plan gratuito o se pausa por inactividad)", "usd_mes": 25, "mxn_mes": 498.06}
+  ]
+}

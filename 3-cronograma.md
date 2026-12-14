@@ -1,7 +1,7 @@
 # Misión 3: Cronograma, Ruta Crítica y Presupuestos
 
 * **Consultor responsable:** Jesus Alejandro Rodriguez Ramirez (`jesusrdz2911`)
-* **Fecha de consulta de tarifas y precios:** 2 de diciembre de 2026
+* **Fecha de consulta de tarifas y precios:** 13 de diciembre de 2026
 
 ## 1. Estimación PERT y Ruta Crítica
 
@@ -58,3 +58,36 @@ gantt
     section 5. Integración y Cierre
     5.1 Pruebas integrales y errores (2h)  :crit, w51, after w42, 1d
     5.2 Video 3 min y acta cierre (2h)     :crit, w52, after w51, 1d
+
+---
+
+## 3. Presupuestos
+
+### 3.1 Presupuesto de construcción
+
+| Concepto | Valor | Fuente / cálculo |
+| :--- | ---: | :--- |
+| Esfuerzo total (suma de duraciones PERT, sección 1) | 42.0 h | Tabla PERT |
+| Tarifa por hora (programador junior, México) | $89.01 MXN/h | [Jooble México, salario de programador junior: $15,131/mes y $89.01/h, dato fechado 9-dic-2026](https://mx.jooble.org/salary/programador+junior). Consultado el 13-dic-2026 |
+| **Costo base de construcción** | **$3,738.42 MXN** | 42.0 h × $89.01 |
+| Reserva de gestión (10 % por incertidumbre del pesimista) | $373.84 MXN | 10 % del costo base |
+| **Presupuesto de construcción (BAC)** | **$4,112.26 MXN** | Base + reserva |
+
+Nota: la tarifa es de un perfil junior porque la consultoría es individual y de alcance acotado. La tarifa es una aproximación basada en ofertas de empleo, no una cotización.
+
+### 3.2 Presupuesto de operación mensual
+
+Volumen real del cliente (supuestos del acta): 4 médicos, 2 sucursales, aprox. 616 citas/mes (4 médicos × 7 consultas/día × 22 días), aprox. 150 PDF de laboratorio/mes y unos 123 pacientes con seguro/mes. El flujo envía menos de 3,000 correos/mes, es decir unos 100 al día, contra el límite de 500/día de Gmail.
+
+Tipo de cambio: **$19.9222 MXN/USD** (FIX de Banxico del 11-dic-2026, [Banxico](https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html?fecha=09-12-2026), consultado el 13-dic-2026).
+
+| Servicio | Plan | Precio publicado | MXN/mes | Fuente (consultada 13-dic-2026) |
+| :--- | :--- | :--- | ---: | :--- |
+| GitHub Actions | Repositorio **público**, runners estándar | Uso gratuito en repos públicos | $0.00 | [Docs de GitHub: facturación de Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) |
+| Supabase (PostgreSQL) | Free: 500 MB, 2 proyectos, se pausa tras 1 semana sin actividad | $0 | $0.00 | [Supabase pricing](https://supabase.com/pricing.md) |
+| Gmail (IMAP/SMTP) | Cuenta dedicada, contraseña de aplicación | $0, límite de 500 correos/día | $0.00 | [Google: límites de envío](https://support.google.com/mail/answer/22839) |
+| **Total operación (plan elegido)** | | | **$0.00** | Cumple RNF-03 (≤ $800.00) |
+| *Escenario de contingencia: Supabase Pro* | Desde $25 USD/mes | $25 × 19.9222 | *$498.06* | [Supabase pricing](https://supabase.com/pricing.md) |
+| **Total operación (contingencia)** | | | **$498.06** | Sigue ≤ $800.00 (margen de $301.94) |
+
+**Lectura:** aun si el plan gratuito de Supabase resultara insuficiente (por ejemplo, por la pausa por inactividad), el costo mensual con Supabase Pro sería de $498.06 MXN, dentro del techo de $800.00 MXN. El archivo [`flujo/costos.json`](flujo/costos.json) guarda estas cifras y una prueba automática verifica el techo.
