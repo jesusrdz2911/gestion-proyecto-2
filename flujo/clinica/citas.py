@@ -250,7 +250,7 @@ def liberar_cita(db, cfg, buzon, cita, nuevo_estado, now):
 def liberar_sin_confirmar(db, cfg, buzon, now):
     vencidas = db.execute(
         "select * from citas where estado='Agendada' and confirmada_at is null and recordatorio_enviado_at is not null "
-        "and recordatorio_enviado_at + make_interval(mins => %s) <= %s and inicio > %s order by inicio",
-        (cfg.espera_confirmacion_min, now, now)).fetchall()
+        "and recordatorio_enviado_at + make_interval(secs => %s) <= %s and inicio > %s order by inicio",
+        (cfg.espera_confirmacion_min * 60, now, now)).fetchall()
     for c in vencidas:
         liberar_cita(db, cfg, buzon, c, "Cancelada por falta de confirmación", now)
