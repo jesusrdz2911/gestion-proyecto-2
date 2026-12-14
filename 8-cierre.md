@@ -3,7 +3,14 @@
 * **Consultor responsable:** Jesus Alejandro Rodriguez Ramirez (`jesusrdz2911`)
 * **Entorno de las pruebas:** suite automática (`pytest`, 19 pruebas) sobre PostgreSQL 16.15 con un buzón simulado, con datos ficticios. Se ejecuta con `cd flujo && pytest`.
 
-> ⚠️ **Lo que NO se ha probado todavía:** la ejecución real en la nube (GitHub Actions con Gmail y Supabase) con las computadoras apagadas (RNF-02). Eso requiere cargar los secretos del repositorio y correr el workflow. Queda como pendiente en el acta de la sección 5 hasta que se haga.
+> **Verificación en la nube (RNF-02):** el workflow de GitHub Actions ya se ejecutó en la nube con los secretos cargados. La ejecución [#49204207567](https://github.com/jesusrdz2911/gestion-proyecto-2/actions/runs/49204207567) terminó con éxito en 13 min 36 s y registró un `ciclo ok` cada ≈ 60 s (13-dic-2026, hora del centro de México). Falta anotar abajo el resultado de la prueba de punta a punta con un correo real y la computadora apagada.
+
+| Prueba de punta a punta en la nube | Registro |
+| :--- | :--- |
+| Correo enviado (asunto y hora) | *[completar]* |
+| Respuesta recibida (hora) | *[completar]* |
+| Computadora apagada durante la prueba | *[completar: sí / no]* |
+| Resultado | *[completar: pasa / no pasa]* |
 
 ## 1. Pruebas de requisitos
 
@@ -25,13 +32,13 @@
 | RF-13 | RF-13 | n/a | Excluido (sin páginas web) | No existe interfaz HTML | ✅ n/a |
 | `test_rnf03_costo_mensual_dentro_del_techo` | RNF-03 | `costos.json` | ≤ $800.00 MXN | $0.00 (contingencia $498.06) | ✅ |
 | `test_rnf04_sin_credenciales_en_texto_plano` | RNF-04 | Escaneo de todo el repositorio | Sin contraseñas, tokens ni URLs con clave | Sin hallazgos | ✅ |
-| RNF-02 (nube autónoma) | RNF-02 | Disparo real con la computadora apagada | Los 3 procesos corren solos | **Pendiente** | ⏳ |
+| RNF-02 (nube autónoma) | RNF-02 | Disparo real con la computadora apagada | Los 3 procesos corren solos | Workflow en la nube con ciclos `ok` cada ≈ 60 s; falta la prueba con correo real (ver tabla de arriba) | 🟡 parcial |
 | `test_errores_pdf_ilegible_y_paciente_desconocido` | Manejo de errores | PDF corrupto y paciente inexistente | No truena; van a "sin asignar"; la Directora recibe solo metadatos | Correcto | ✅ |
 | `test_correo_repetido_se_procesa_una_vez` | Robustez | Mismo correo dos veces | Una sola cita | 1 cita | ✅ |
 | `test_smtp_caido_se_reintenta` | Robustez | SMTP caído en el recordatorio | Error en bitácora y reintento exitoso | Correcto | ✅ |
 | `test_cadena_completa_3_procesos` | Encadenamiento | Ana no confirma; Beto (con seguro) toma el lugar; llega su PDF | El seguro de Beto se valida y el PDF va solo a la Dra. Ruiz | Correcto | ✅ |
 
-**Resultado: 19 de 19 pruebas pasan.** Falta únicamente la verificación en la nube (RNF-02).
+**Resultado: 19 de 19 pruebas automáticas pasan.** RNF-02 está verificado de forma parcial (el workflow corre en la nube); falta registrar la prueba con correo real.
 
 ## 2. Indicadores antes y después
 
@@ -65,7 +72,7 @@ El ROI es alto porque el costo de operación es casi nulo y el ahorro se mide en
 
 ## 4. Lecciones aprendidas
 
-* **Qué estimé mal:** el Gantt asignaba un día completo a cada paquete y terminaba el 8-dic, un día después de la fecha límite del 7-dic. Debí revisar el calendario contra la fecha de entrega al planear. Además, el esfuerzo real (≈ 48 h estimadas al cierre contra 42 h planeadas) rebasó el PERT en el trabajo de pruebas y de la base de datos.
+* **Qué estimé mal:** el Gantt asignaba un día completo a cada paquete y terminaba el 8-dic, un día después de la fecha límite del 7-dic. Debí revisar el calendario contra la fecha de entrega al planear. Además, el esfuerzo real (≈ 48 h, estimadas al cierre y por ajustar con las horas reales de los issues, contra 42 h planeadas) rebasó el PERT en el trabajo de pruebas y de la base de datos.
 * **Qué riesgo no vi venir:** que el cron de GitHub Actions no garantiza puntualidad y que desactiva los workflows tras 60 días sin actividad. Lo descubrí al investigar los límites de la herramienta (Misión 4). Lo debí poner desde el principio como el riesgo principal.
 * **Qué haría distinto:** (1) probar el disparador en la nube desde la primera revisión y no al final; (2) llevar horas reales en cada issue desde el inicio, porque el valor ganado exige datos; (3) pedir al cliente un PDF de ejemplo real de cada laboratorio antes de diseñar la extracción; (4) cerrar el calendario con holgura antes de la fecha límite.
 * **Qué salió bien:** poner la seguridad de los roles en la base de datos y no en el código; probar cada requisito con su criterio "se cumple si…" desde el diseño.
@@ -77,12 +84,12 @@ El ROI es alto porque el costo de operación es casi nulo y el ahorro se mide en
 
 | Entregado | Pendiente |
 | :--- | :--- |
-| Acta, alcance, cronograma, herramientas, riesgos y control (Misiones 1 a 6) | Verificación de RNF-02 en la nube con secretos reales y la computadora apagada |
+| Acta, alcance, cronograma, herramientas, riesgos y control (Misiones 1 a 6) | Prueba de punta a punta de RNF-02 con un correo real y la computadora apagada (el workflow ya corre en la nube) |
 | Flujo de los 3 procesos en `/flujo` con esquema de BD, roles y workflow de GitHub Actions | Video de 3 minutos (guion en `flujo/guion-video.md`) |
 | 19 pruebas automáticas en verde | Registro del riesgo activado por el docente y de la solicitud de cambio real |
 | Presupuesto de construcción ($4,112.26) y de operación ($0.00; contingencia $498.06) | Valores reales de horas por issue para el valor ganado |
 
-**Criterios cumplidos:** RF-01 a RF-12, RNF-01, RNF-03, RNF-04 (por pruebas automáticas). **No verificado aún:** RNF-02.
+**Criterios cumplidos:** RF-01 a RF-12, RNF-01, RNF-03, RNF-04 (por pruebas automáticas). **Verificado parcialmente:** RNF-02 (workflow en la nube funcionando; falta la prueba con correo real).
 
 | | |
 | :--- | :--- |

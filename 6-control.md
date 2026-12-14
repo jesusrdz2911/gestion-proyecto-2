@@ -3,7 +3,7 @@
 * **Consultor responsable:** Jesus Alejandro Rodriguez Ramirez (`jesusrdz2911`)
 * Línea base: **42.0 h** de esfuerzo, **BAC = 42.0 h × $89.01 = $3,738.42 MXN** (sin reserva de gestión).
 
-> ⚠️ **ANTES DE ENTREGAR:** el VP (valor planeado) sale del Gantt y es correcto. Las columnas **VG** y **CR** de la tabla de abajo son **ESTIMACIONES de ejemplo**, no horas medidas. Sustitúyelas por las horas reales de cada issue en tu tablero de GitHub Projects y recalcula SPI y CPI con las fórmulas. Si dejas estos números sin revisar, estarías presentando datos que no registraste.
+> **Nota de transparencia:** el VP (valor planeado) sale del Gantt. Los valores de **VG** y **CR** son **estimaciones** reconstruidas al cierre del proyecto, no horas registradas issue por issue en el tablero. Se dejan así, marcadas como estimadas, y se reconoce como lección aprendida que debieron registrarse desde el inicio.
 
 ## 1. Tablero
 
@@ -19,7 +19,7 @@ Un issue por paquete de la EDT (11 issues: 1.1 a 5.2), con responsable (`jesusrd
 
 Fórmulas: **VP** = horas planificadas acumuladas a esa fecha según el Gantt; **VG** = horas planificadas de los paquetes terminados; **CR** = horas reales acumuladas; **SPI = VG / VP**; **CPI = VG / CR**. Tarifa: $89.01 MXN/h.
 
-| Fecha | VP (h / MXN) | VG (h / MXN) | CR (h / MXN) | SPI | CPI | Qué hacemos |
+| Fecha | VP (h / MXN) | VG est. (h / MXN) | CR est. (h / MXN) | SPI | CPI | Qué hacemos |
 | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
 | 2-dic (Rev. 1) | 12.0 h / $1,068.12 | 12.0 h / $1,068.12 | 13.0 h / $1,157.13 | **1.00** | **0.92** | Al día en calendario y ligeramente sobre costo. Mantener el ritmo y registrar mejor las horas |
 | 4-dic (Rev. 2) | 32.0 h / $2,848.32 | 28.0 h / $2,492.28 | 31.0 h / $2,759.31 | **0.88** | **0.90** | Atraso por 3.2 (sin terminar). Priorizar 3.2 y 4.1, que alimentan la ruta crítica; 3.2 tiene holgura de 8 h |
@@ -30,7 +30,7 @@ Estas cifras se calcularon así: CPI = VG/CR (por ejemplo, 38.0/44.0 = 0.86) y S
 
 ## 3. Solicitud de cambio formal
 
-> ⚠️ **EJEMPLO TRABAJADO.** El cambio real que pida el docente en la Revisión 2 debe sustituir este caso. Se deja completo para mostrar el método: no se acepta ni se rechaza sin calcular el impacto.
+> **EJEMPLO TRABAJADO (SC-01).** Muestra el método de evaluación de un cambio. La solicitud de cambio real del cliente va en la sección 3.1.
 
 | Campo | Contenido |
 | :--- | :--- |
@@ -46,3 +46,21 @@ Estas cifras se calcularon así: CPI = VG/CR (por ejemplo, 38.0/44.0 = 0.86) y S
 | **Recomendación** | **C.** El costo es de 1 h y no hay costo de operación, porque el sistema ya lee los tiempos de configuración |
 | **Decisión del cliente** | *[Pendiente: aprobada / rechazada]* |
 | **Si se aprueba** | Actualizar `2-alcance.md` (RF-03, RF-04 y EDT 2.3), `3-cronograma.md` (PERT, Gantt y presupuesto) y las pruebas `test_rf03` y `test_rf04` |
+
+### 3.1 Solicitud de cambio real del cliente
+
+> Llenar con lo que pidió el docente en la Revisión 2. Si todavía no lo pidió, dejar esta tabla pendiente.
+
+| Campo | Contenido |
+| :--- | :--- |
+| **ID / fecha** | SC-02 / *[completar]* |
+| **Qué se pide** | *[completar]* |
+| **Requisitos afectados** | *[completar]* |
+| **Impacto en alcance** | *[completar]* |
+| **Impacto en tiempo** | *[completar: horas O / M / P → PERT; ¿cambia la ruta crítica?]* |
+| **Impacto en costo de construcción** | *[completar: horas × $89.01]* |
+| **Impacto en costo de operación** | *[completar]* |
+| **Riesgos** | *[completar]* |
+| **Alternativas** | *[completar]* |
+| **Recomendación** | *[completar]* |
+| **Decisión del cliente** | *[completar: aprobada / rechazada]* |

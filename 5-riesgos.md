@@ -30,7 +30,7 @@
 
 ## 3. Riesgo activado por el docente
 
-> ⚠️ **PENDIENTE DE LLENAR.** El docente activa uno de estos riesgos entre la Revisión 2 y la entrega. Registrar aquí lo que pasó realmente. No inventar datos.
+> Registrar aquí lo que pasó realmente cuando el docente activó uno de los riesgos. Si no se activó ninguno antes de la entrega, borrar la tabla y escribir: *"Al momento de la entrega el docente no activó ningún riesgo del registro."*
 
 | Campo | Registro |
 | :--- | :--- |
